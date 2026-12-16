@@ -1,6 +1,6 @@
 import time
 def titre():
-    print("Présentation du jeu(a faire plus tard)")
+    print("Le mystère du Louvre est un jeu d'enquête en Python ou le joueur incarne un detective chargé de résoudre un vol au musée du Louvre. Il doit trouver des indices, interroger des suspects et résoudre des énigmes pour découvrir le coupable ")
 
 def main():
     nom_saisi=input("Entre le nom du détective:")
@@ -11,9 +11,7 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
-    print("Présentation du jeu(a faire plus tard)")
+    print(titre())
     time.sleep(2)
-    print(nom_saisi,"préparez vous pour l'enquete")
-"""
-detective doit etre non vide
-"""
+    print(nom_saisi,"Préparez-vous pour l'enquête")
+
