@@ -1,5 +1,7 @@
+import json
 def chemin(nom):
     print("data/",nom)
+print (chemin("visiteurs"))
 
 def charger_fichier(nom):
     f=open(nom,"r")
@@ -22,8 +24,6 @@ def remplacer_rapport(contenu):
     with open("data/rapport_final.txt","w",encoding="utf-8") as f:
         f.write(contenu)
         f.close()
-[2:1]
-[(2,1),(3,2)]
 
 def trier(scores):
     L= []
