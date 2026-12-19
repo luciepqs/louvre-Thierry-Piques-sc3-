@@ -4,6 +4,7 @@ print(entrer())
 
 from personnages import VISITEURS, EMPLOYES
 import random as r
+from utils import charger_fichier
 def _generer_partie():
     affaires=["voleur_unique","voleur_complice","mise_en_scene","faux_vol"]
     type_affaire=r.choice(affaires)
@@ -22,7 +23,13 @@ def _generer_partie():
     objets=charger_fichier("objets_voles.json")
     vol_au_depart=0
     for i in objets:
-        vol_au_depart+=objet[i]["valeur_estimee"]
+        vol_au_depart+=i["valeur_estimee"]
+    print(vol_au_depart)
+    scores_de_base={}
+    for i in VISITEURS:
+        scores_de_base[i[0]]=r.randint(5,30)
+    for i in EMPLOYES:
+        scores_de_base[i[0]]=r.randint(5,30)
     verite={
         "coupable_principal": coupable_principal,
         "complice": complice,
@@ -31,7 +38,5 @@ def _generer_partie():
         "vol_au_depart": vol_au_depart,
         "scores_de_base": scores_de_base,
     }
-
-
 
     return verite
