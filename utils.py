@@ -1,6 +1,6 @@
 import json
 def chemin(nom):
-    print ("data/"+nom)
+    return "data/"+nom
 
 
 def charger_fichier(nom):
