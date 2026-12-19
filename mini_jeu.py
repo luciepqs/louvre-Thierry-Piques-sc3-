@@ -23,14 +23,14 @@ def _normaliser(texte):
     texte = texte.replace("y","y")
     return texte
 
-def _charger_enigm(identifiant):
+def _charger_enigme(identifiant):
     for i in charger_fichier("enigmes.json"):
         if i["id"] == identifiant:
             return i
     return {}
 
-def mots_cles(detective : ):
-    enigme = _cherger_enigme("E02")
+def mots_cles(detective):
+    enigme = _charger_enigme("E02")
     print(enigme["texte"])
     tentative = 0
     essai_restant = 2
@@ -40,17 +40,32 @@ def mots_cles(detective : ):
         reponse = reponse.strip()
         while reponse == "":
             reponse = input("Vous devez saisir une réponse. Saisissez votre réponse :")
-        if _normaliser(repose) == "aide":
+        if _normaliser(reponse) == "aide":
             print(enigme["indice"])
             print('')
             reponse = input("Saisissez votre réponse :")
             while reponse == "":
                 reponse = input("Vous devez saisir une réponse. Saisissez votre réponse : ")
         if _normaliser(reponse) == _normaliser(enigme["reponse :"]):
-            bonne reponse = True
-        if bonne-reponse == True :
+            bonne_reponse = True
+        if bonne_reponse == True :
             print("")
             print("bien joué, vous avez réussi !")
             detective ["score"] +=10
         elif bonne_reponse == False :
-            if essai_restant
+            if essai_restant > 1:
+                print("Mauvaise réponse il vous reste", essai_restant, 'essais restants')
+                print("")
+            else :
+                print ("Mauvaise réponse, attantion c'est votre dernière chance")
+                print("")
+            detective["score"] -=2
+        tentative +=1
+        tentative -=1
+    if bonne_reponse == False:
+        print("")
+        print("Dommage vous avez pas réussi, la bonne réponse était", enigme["reponse"])
+    print("")
+    print("Votre secret est :", detective ["score"])
+print(mots_cles(detective))
+
