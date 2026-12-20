@@ -40,6 +40,7 @@ def effacer():
         "sauvegarde_le": None
     }
     ecrire_json(donnees, nom="sauvegarde.json")
+    print
 
 
 
