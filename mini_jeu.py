@@ -8,19 +8,20 @@ def _normaliser(texte):
 
     texte = texte.replace("é","e")
     texte = texte.replace("è","e")
-    texte = texte.replace("e","e")
+    texte = texte.replace("ê","e")
+    texte = texte.replace("ë","e")
     texte = texte.replace("à","a")
     texte = texte.replace("ç","c")
     texte = texte.replace("ù","u")
-    texte = texte.replace("u","u")
+    texte = texte.replace("ü","u")
     texte = texte.replace("û","u")
-    texte = texte.replace("i","i")
-    texte = texte.replace("i","i")
+    texte = texte.replace("ï","i")
+    texte = texte.replace("î","i")
     texte = texte.replace("ô","o")
-    texte = texte.replace("o","o")
+    texte = texte.replace("ö","o")
     texte = texte.replace("â","a")
-    texte = texte.replace("a","a")
-    texte = texte.replace("y","y")
+    texte = texte.replace("ä","a")
+    texte = texte.replace("ÿ","y")
     return texte
 
 def _charger_enigme(identifiant):
@@ -69,10 +70,10 @@ def mots_cles(detective):
     print("Votre secret est :", detective ["score"])
     return bonne_reponse
 
-def enigme_logique(detcetive, essai_restant=None):
+def enigme_logique(detcetive, essai_restant=None, detective=None):
     enigme = _charger_enigme("E01")
     print(enigme["question"])
-    essai_reponse=2
+    essai_reponse = 2
     tentative = 0
     bonne_reponse = False
     while tentative < 3 and bonne_reponse == False:
