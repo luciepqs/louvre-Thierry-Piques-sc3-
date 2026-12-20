@@ -86,6 +86,7 @@ def _chapitre1(detective, contexte, verite) :
 def _chapitre2 (detective, contexte, verite):
     pass
 from indices import *
+from enquete import*
 def _chapitre3 (detective, contexte, verite):
     print("============")
     print("CHAPITRE 3 - INTERROGATOIRES")
@@ -181,7 +182,7 @@ def debuter_enquete(detective):
             _chapitre5(detective, contexte, verite)
         elif detective["chapitre"] == 6:
             _chapitre6(detective, contexte, verite)
-        sauvergarder(detective,contexte,verite)
+        sauvergarde(detective,contexte,verite)
     effacer()
     print("Partie terminée")
 
