@@ -67,5 +67,51 @@ def mots_cles(detective):
         print("Dommage vous avez pas réussi, la bonne réponse était", enigme["reponse"])
     print("")
     print("Votre secret est :", detective ["score"])
-print(mots_cles(detective))
+    return bonne_reponse
+
+def enigme_logique(detcetive, essai_restant=None):
+    enigme = _charger_enigme("E01")
+    print(enigme["question"])
+    essai_reponse=2
+    tentative = 0
+    bonne_reponse = False
+    while tentative < 3 and bonne_reponse == False:
+        reponse = input("Saisissez votre réponse (ou 'aide' si vous désirez un indice):")
+        reponse = reponse.strip()
+        while reponse == "":
+            reponse = input("Vous devez saisir une réponse. Saisissez votre réponse :")
+            print("")
+        if _normaliser(reponse) == "aide":
+            print('')
+            print(enigme["indice"])
+            reponse = input("Saisissez votre réponse :")
+            print("")
+            while reponse == "":
+                reponse = input("Vous devez saisir une réponse. Saisissez une réponse :")
+                print("")
+        if _normaliser(reponse) == _normaliser(enigme["reponse"]):
+            bonne_reponse = True
+        elif essai_restant > 1 :
+            print("Mauvaise réponse il vous reste", essai_restant,'essais estants')
+            print("")
+        else :
+            print("Mauvaise réponse, attention c'est votre dernière chance")
+            print("")
+        if bonne_reponse == True :
+            print("Bien joué, vous avez réussi !! (Votre score augment de 10 points)")
+            time.sleep(0.5)
+            detective ["score"] += 10
+            print("")
+            print("Votre score est de :", detective["score"], "points")
+        essai_restant -= 1
+        tentative += 1
+    if bonne_reponse == False:
+        print("")
+        print("Dommage, vous n'avez pas réussi (perte de 10 points)")
+        time.sleep(0.5)
+        detective["score"] -=10
+        print("Votre score est de :", detective["score"], "points")
+    return bonne_reponse
+
+
 
