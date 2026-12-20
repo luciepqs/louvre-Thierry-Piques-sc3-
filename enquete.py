@@ -36,7 +36,7 @@ def interroger(detective, code:{},verite:{}, contexte:{} ):
         branche = "innocent"
         attitude = "calme"
     temoignage = random.choice(fiche[branche])
-    tirage = random.randint(a:1, b:10)
+    tirage = random.randint(1, 10)
     if tirage <= 3:
         if attitude == "nerveux":
             attitude = "calme"

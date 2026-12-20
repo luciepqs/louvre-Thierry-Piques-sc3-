@@ -17,5 +17,6 @@ for tuple in VISITEURS:
     CODES[tuple[0]]=tuple[1]
 for tuple in EMPLOYES:
     CODES[tuple[0]]=tuple[1]
+    
 
 

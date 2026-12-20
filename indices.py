@@ -1,3 +1,12 @@
+from indices import*
+detective={
+    "indices_trouves":[]
+}
+verite={
+    "type_affaire":"vol",
+    "scores de base":{}
+}
+
 def choisir_indices(type_affaire):
     if type_affaire=="faux_vol":
         indices_dispo=[101,107,109,110]

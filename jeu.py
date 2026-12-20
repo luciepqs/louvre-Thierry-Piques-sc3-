@@ -83,9 +83,10 @@ def _chapitre1(detective, contexte, verite) :
         noter_au_journal("Début de l'enquête : quatre bijoux ont disparu de la Galerie d'Apollon")
         detective["chapitre"] = 2
 
-def chapitre2 (detective, contexte, verite):
-
-def chapitre3 (detective, contexte, verite):
+def _chapitre2 (detective, contexte, verite):
+    pass
+from indices import *
+def _chapitre3 (detective, contexte, verite):
     print("============")
     print("CHAPITRE 3 - INTERROGATOIRES")
     print("============")
@@ -103,7 +104,7 @@ def chapitre3 (detective, contexte, verite):
     print("")
     for personnage in EMPLOYES :
         time.sleep(1)
-        print(personnage[0], "-", personnage[1, "(",personnage[2],")")
+        print(personnage[0], "-", personnage[1], "(",personnage[2],")")
     time.sleep(1)
     suite = False
     while suite == False:
@@ -125,7 +126,7 @@ def chapitre3 (detective, contexte, verite):
                 if demande_joueur == personnage[0].lower():
                     code_valide = True
             for personnage in EMPLOYES :
-                if demande_joueur == personnage[0];lower():
+                if demande_joueur == personnage[0].lower():
                     code_valide = True
             if code_valide == True :
                 interroger(detective, demande_joueur.upper(), verite, contexte)
@@ -143,6 +144,46 @@ def chapitre3 (detective, contexte, verite):
     noter_au_journal("Chapitre 3 : Interrogatoiures effectués et ercherche des mots-clés terminée.")
     detective["chapitre"] = 4
 
+from sauvegarde import *
+def debuter_enquete(detective):
+    if verifier()
+        choix=input("Une partie est déja en cours, voulez vous la reprendre (oui/non):")
+        if choix=="oui":
+            detective_sauve,contexte,verite=charger()
+            detective.clear()
+            detective.upadate(detective_sauve)
+            print("Bienvenue de nouveau", detective["nom"])
+            _afficher_etat(detective,verite)
+        else:
+            verite=_generer_partie()
+            contexte={"interroges":[]}
+            detective["chapitre"]=1
+            detective["score"] =0
+            detective["suspects_identifies"] = []
+            detective["indices_trouves"]=[]
+    else:
+        verite=_generer_partie()
+        contexte={"interroges":[]}
+        detective["chapitre"]=1
+        detective["score"] =0
+        detective["suspects_identifies"]=[]
+        detective["indices_trouves"]=[]
+    while detective ["chapitre"]<=6:
+        if detective ["chapitre"]==1:
+            _chapitre1(detective, contexte,verite)
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
+        elif detective["chapitre"] == 6:
+            _chapitre6(detective, contexte, verite)
+        sauvergarder(detective,contexte,verite)
+    effacer()
+    print("Partie terminée")
 
 
 

@@ -70,7 +70,7 @@ def mots_cles(detective):
     print("Votre secret est :", detective ["score"])
     return bonne_reponse
 
-def enigme_logique(detective, essai_restant=None, detective=None):
+def enigme_logique(detective):
     enigme = _charger_enigme("E01")
     print(enigme["question"])
     essai_reponse = 2
