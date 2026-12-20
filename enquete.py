@@ -1,4 +1,6 @@
-
+from personnages import *
+import random
+from utils.py import *
 def trouver_personne(code):
     for personnage in VISITEURS:
         if personnage[0] == code:

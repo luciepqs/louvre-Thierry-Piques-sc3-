@@ -1,29 +1,23 @@
 import json
 def chemin(nom):
-    print("data/",nom)
-print (chemin("visiteurs"))
+    return "data/"+nom
+
 
 def charger_fichier(nom):
-    f=open(nom,"r")
-    L=[]
-    L.append(f.readline())
-    f.close()
-    return L
+    with open(chemin(nom),"r",encoding="utf-8") as f:
+        return json.load(f)
 
 def ecrire_json(donnees,nom):
-    f=open(nom,"a")
-    f.write(json.dumps(donnees))
-    f.close()
+    with open(chemin(nom),"w", encoding="utf-8") as f:
+        json.dump(donnees,f)
 
 def noter_au_journal(message):
-    f=open(data/journal_enquete.txt,"a")
-    f.write(message)
-    f.close()
+    with open(chemin("journal_enquete.txt"), "a", encoding="utf-8") as f:
+        f.write(message)
 
 def remplacer_rapport(contenu):
-    with open("data/rapport_final.txt","w",encoding="utf-8") as f:
+    with open(chemin(nom), "w", encoding="utf-8") as f:
         f.write(contenu)
-        f.close()
 
 def trier(scores):
     L= []
