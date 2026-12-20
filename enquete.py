@@ -1,13 +1,14 @@
 from personnages import *
 import random
-from utils.py import *
+from utils import *
+
 def trouver_personne(code):
     for personnage in VISITEURS:
         if personnage[0] == code:
             return "visiteur", personnage[1], personnage[2]
     for personnage in EMPLOYES:
         if personnage[0] == code:
-            return "employe", personnage[1], personnage[2]
+            return "employé", personnage[1], personnage[2]
     return None, None, None
 
 def interroger(detective, code:{},verite:{}, contexte:{} ):
