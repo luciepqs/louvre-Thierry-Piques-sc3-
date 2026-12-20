@@ -7,7 +7,7 @@ def charger_fichier(nom):
     with open(chemin(nom),"r",encoding="utf-8") as f:
         return json.load(f)
 
-def ecrire_json(donnees,nom):
+def ecrire_json(donnees: object, nom: object) -> None:
     with open(chemin(nom),"w", encoding="utf-8") as f:
         json.dump(donnees,f)
 
