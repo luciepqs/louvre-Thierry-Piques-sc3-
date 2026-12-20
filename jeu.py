@@ -134,13 +134,13 @@ def _chapitre3 (detective, contexte, verite):
                 print("Code invalide, veuillez réessayer")
         else :
             print("Veuillez saisir un code, 'aide' ou 'suite'.")
-    _relever_indice(detective, code:"I03", verite)
-    reussite_mots_cles = mots.cles(detective)
-    if reussite_mot_cles == True
-        _relever_indice(detective, code:"I04", verite)
+    _relever_indice(detective, "I03", verite)
+    reussite_mots_cles = mots_cles(detective)
+    if reussite_mots_cles == True :
+        _relever_indice(detective,"I04", verite)
     else :
         print("Le registre reste inexploitable : vous n'avez pas réussi a identifier le mot-clé")
-    _relever_indice(detective, code"I05", verite)
+    _relever_indice(detective, "I05", verite)
     noter_au_journal("Chapitre 3 : Interrogatoiures effectués et ercherche des mots-clés terminée.")
     detective["chapitre"] = 4
 
