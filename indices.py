@@ -49,9 +49,40 @@ def cartes_trouvees(detective,verite):
             carte["innocente"]=innocente
             cartes.append(carte)
     return cartes
-
+from utils import *
 def analyser(detective,verite):
-    pass
+    scores={}
+    for code in verite ["scores_de_base"]:
+        scores[code]=verite["scores_de_base"][code]
+    cartes=cartes_trouvees(detective,verite)
+    for carte in cartes:
+        for code in carte["implique"]:
+            scores[code]=scores[code]+15
+            if scores[code]>100:
+                scores[code]=100
+        for code in carte ["innocente"]:
+            scores[code]=scores[code]-20
+            if scores[code]<0:
+                scores[code]=0
+    visiteurs=charger_fichier("visiteurs.json")
+    employes=charger_fichier("employes.json")
+    personnnes=visiteurs+employes
+    detective["hypothese"]=[]
+    for code in scores:
+        nom=code
+        for personne in personnnes:
+            if personne["code"]==code:
+                nom=personne["nom"]
+        if scores[code]>=70:
+            message=nom+": est très suspect, concentrez les recherche sur lui."
+            detective["hypothese"].append(message)
+        elif scores[code]>=45:
+            message=nom+" : est suspect, interrogez le en priorité"
+            detective["hypothese"].append(message)
+        elif scores[code]<=10:
+            message=nom+" : est casiment innocenté."
+            detective["hypothese"].append(message)
+        return scores
 
 def afficher_cartes(detective,verite):
     cartes=cartes_trouvees(detective,verite)
