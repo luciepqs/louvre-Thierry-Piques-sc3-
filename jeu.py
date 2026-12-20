@@ -56,3 +56,94 @@ def _relever_indice(detective,code,verite):
     indices_autorises=choisir_indices(verite["type_affaire"])
     if code in indices_autorises and code not in detective["indices_trouves"]:
         detective["indices_trouves"].append(code)
+
+def _chapitre1(detective, contexte, verite) :
+    print("")
+    print("======")
+    print("CHAPITRE 1 - DECOUVERTE DU VOL")
+    print("======")
+    time.sleep(1)
+    print("Paris, 8h05. Une nuit froide de mars vient de s'achever.")
+    time.sleep(1.5)
+    print("Le téléphone sonne : le directeur du musée de Louvre est au bout du fil.")
+    time.sleep(1.5)
+    print("Détective", detective["nom"], "il faut venir immédiatement !!")
+    time.sleep(1.5)
+    print("Cette nuit, la Galerie d'Apollon a été dérobée. Quatre pièces majeures ont disparu")
+    time.sleep(1.5)
+    objets = charger_fichier("objets_voles.json")
+    for i in objets:
+        print("--------")
+        print("Nom:", i["nom"])
+        print("Vitrine :", i["vitrine"])
+        print("Emplacement :", i["emplacement"])
+        print("Valeur :", i["valeur_estimee"])
+        print("--------")
+        time.sleep(2)
+        noter_au_journal("Début de l'enquête : quatre bijoux ont disparu de la Galerie d'Apollon")
+        detective["chapitre"] = 2
+
+def chapitre2 (detective, contexte, verite):
+
+def chapitre3 (detective, contexte, verite):
+    print("============")
+    print("CHAPITRE 3 - INTERROGATOIRES")
+    print("============")
+    time.sleep(3)
+    print("")
+    print("Sept visiteurs étaient présents au musée :")
+    print("")
+    time.sleep(1.5)
+    for personnage in VISITEURS:
+        time.sleep(1)
+        print (personnage[0], "-", personnage[1], "(", personnage[2], ")")
+    time.sleep(2)
+    print("")
+    print ("Cinq membres étaient de service :")
+    print("")
+    for personnage in EMPLOYES :
+        time.sleep(1)
+        print(personnage[0], "-", personnage[1, "(",personnage[2],")")
+    time.sleep(1)
+    suite = False
+    while suite == False:
+        print("")
+        demande_joueur = input("Saisissez un code d'individus (écrivez 'aide' pour obtenir de l'aide ou'suite' pour continuer):")
+        demande_joueur = demande_joueur.strip().lower()
+        time.sleep(0.5)
+        print("")
+        if demande_joueur == "aide" :
+            for personnage in VISITEURS:
+                print(personnage[0], "-", personnage[1])
+            for personnage in EMPLOYES :
+                print(personnage[0], "-", personnage[1])
+        elif demande_joueur == "suite":
+            suite = True
+        elif demande_joueur:
+            code_valide = False
+            for personnage in VISITEURS:
+                if demande_joueur == personnage[0].lower():
+                    code_valide = True
+            for personnage in EMPLOYES :
+                if demande_joueur == personnage[0];lower():
+                    code_valide = True
+            if code_valide == True :
+                interroger(detective, demande_joueur.upper(), verite, contexte)
+            else :
+                print("Code invalide, veuillez réessayer")
+        else :
+            print("Veuillez saisir un code, 'aide' ou 'suite'.")
+    _relever_indice(detective, code:"I03", verite)
+    reussite_mots_cles = mots.cles(detective)
+    if reussite_mot_cles == True
+        _relever_indice(detective, code:"I04", verite)
+    else :
+        print("Le registre reste inexploitable : vous n'avez pas réussi a identifier le mot-clé")
+    _relever_indice(detective, code"I05", verite)
+    noter_au_journal("Chapitre 3 : Interrogatoiures effectués et ercherche des mots-clés terminée.")
+    detective["chapitre"] = 4
+
+
+
+
+
