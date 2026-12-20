@@ -15,7 +15,7 @@ def interroger(detective, code:{},verite:{}, contexte:{} ):
     if categorie is None:
         print("Personnage introuvable")
         return
-    temoignage = charger_fichier("Témoignages.json")
+    temoignages = charger_fichier("témoignages.json")
     fiche = None
     for personnage in temoignages:
         if personnage["code"] == code:
@@ -34,14 +34,15 @@ def interroger(detective, code:{},verite:{}, contexte:{} ):
     else:
         branche = "innocent"
         attitude = "calme"
-    temoignage = random.randint(a:1, B:10)
+    temoignage = random.choice(fiche[branche])
+    tirage = random.randint(a:1, b:10)
     if tirage <= 3:
         if attitude == "nerveux":
             attitude = "calme"
         else:
             attitude = "nerveux"
     print("Interrogatoire de", nom)
-    print("Role :", temoignage)
+    print("Role :", role)
     print("Micro-attitude :", attitude)
     if code not in contexte["personnes_interrogees"]:
         contexte["personnes_interrogees"].append(code)
